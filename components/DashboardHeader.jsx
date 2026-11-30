@@ -8,13 +8,12 @@ import {
   Users,
   Activity,
   Bot,
-  Satellite,
   Zap,
-  Sparkles,
   CloudLightning
 } from 'lucide-react';
 import ConnectionStatus from './ConnectionStatus';
 import DisasterAlertBell from './DisasterAlertBell';
+import { getAssetPath } from '@/lib/basePath';
 
 const NAV_TABS = [
   { id: 'tracker', label: 'Orbital Tracker', icon: Orbit, color: 'blue' },
@@ -43,20 +42,23 @@ export default function DashboardHeader({
       <div className="max-w-7xl mx-auto">
         <div className="glass-panel px-4 sm:px-6 py-2.5 rounded-2xl flex items-center justify-between gap-3 border border-cyan-500/20 shadow-[0_8px_32px_rgba(0,0,0,0.6)]">
 
-          {/* ── Brand with Shiny Electric Sapphire & Cyan Blue ── */}
+          {/* ── Brand with Official Emblem Logo ── */}
           <button
             type="button"
             onClick={() => onSelectTab('tracker')}
             className="flex items-center gap-3 shrink-0 group text-left cursor-pointer"
           >
-           <div className="relative shrink-0">
-  <img
-    src="/ISS-Tracker-Logo.png"
-    alt="ISS Tracker Logo"
-    className="w-16 h-16 sm:w-20 sm:h-20 object-contain"
-  />
-  <span className="absolute top-0 right-0 w-2.5 h-2.5 rounded-full bg-cyan-300 border-2 border-slate-950 animate-ping" />
-</div>
+            <div className="relative shrink-0">
+              <img
+                src={getAssetPath('/ISS-Tracker-Logo.png')}
+                alt="ISS Tracker Logo"
+                width={48}
+                height={48}
+                className="w-12 h-12 sm:w-14 sm:h-14 object-contain"
+              />
+              <span className="absolute top-0 right-0 w-2.5 h-2.5 rounded-full bg-cyan-300 border-2 border-slate-950 animate-ping" />
+            </div>
+
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="text-sm sm:text-base font-extrabold tracking-tight text-white group-hover:text-cyan-300 transition-colors font-display">
